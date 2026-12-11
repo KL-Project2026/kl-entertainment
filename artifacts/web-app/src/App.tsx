@@ -59,6 +59,9 @@ import CustomerDashboard from "@/pages/customer/dashboard";
 import CustomerBooking from "@/pages/customer/booking";
 import CustomerHistory from "@/pages/customer/history";
 
+// Public landing
+import LandingPage from "@/pages/landing";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -149,7 +152,7 @@ const ROLE_HOME: Record<string, string> = {
 
 function RoleHome() {
   const { token, user } = useAuthStore();
-  if (!token) return <Redirect to="/login" />;
+  if (!token) return <LandingPage />;
   const target = ROLE_HOME[user?.role ?? ""] ?? null;
   if (target) return <Redirect to={target} />;
   return (
