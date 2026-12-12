@@ -1,8 +1,13 @@
+## 기본 개발 원칙
+
+- 토큰·비밀번호·키 같은 비밀값은 만들거나 읽거나 적지 않는다. .env와 비밀 파일은 커밋하지 않는다.
+- 비밀값은 GitHub에 올리지 않고 .env나 환경 설정에만 둔다. 그 값을 넣거나 고치는 일은 하지 않고, .env는 .gitignore에서 빼지 않는다.
+- master에 직접 푸시하지 않고 PR로만 올린다. 머지는 SOHO가 글로 승인할 때만 한다.
+- 작업은 크기와 상관없이 전용 브랜치에서 한다. 끝난 작업은 커밋해서 그 브랜치로 푸시하고, 로컬에만 남겨 두지 않는다.
+- DB 마이그레이션은 따로 물어보고, 실제(운영) DB에는 SOHO가 글로 승인할 때만 적용한다.
+- 테스트에서 운영 데이터를 건드리지 않는다.
+- 원본은 남기고 사본에서 작업한다. 삭제는 명확한 승인을 받고 한다.
+- 머지 전에 테스트를 돌리고 결과를 보고한다.
+- 운영 배포는 테스트를 통과하고 SOHO의 승인으로 master에 머지된 코드로만 한다. 다른 브랜치는 운영에 내보내지 않는다.
+
 # KL Entertainment — Project Notes
-
-## Core Development Principles
-
-1. **Finish means committed and pushed** — when a task is done, commit it and push to the remote; never leave finished work only on your local machine.
-2. **Branch + PR for substantial work** — do larger changes on a dedicated branch and merge via a pull request, not by committing straight to the mainline.
-3. **Deploy only from the default branch (`main`/`master`), after the tests pass** — keep other branches out of production.
-4. **Never commit secrets** — passwords, API keys, and tokens never go to GitHub; keep them in `.env` / environment config, which stays gitignored.
